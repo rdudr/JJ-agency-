@@ -379,6 +379,34 @@
     requestAnimationFrame(frame);
   })();
 
+  /* ---------------- Service cards: show 4 roles, the rest behind "show more" ---------------- */
+  var SHOW_ROLES = window.matchMedia("(max-width: 640px)").matches ? 3 : 4;
+  function moreLabel(btn) {
+    var open = btn.closest(".svc").classList.contains("is-open");
+    var n = btn.dataset.extra;
+    btn.textContent = open ? (lang === "gu" ? "ઓછું બતાવો" : "Show less")
+                           : (lang === "gu" ? "+" + n + " વધુ રોલ્સ" : "+" + n + " more roles");
+  }
+  $$(".svc").forEach(function (card) {
+    var items = $$(".roles li", card);
+    if (items.length <= SHOW_ROLES + 1) return;
+    items.slice(SHOW_ROLES).forEach(function (li) { li.classList.add("is-extra"); });
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "roles-more";
+    btn.dataset.extra = items.length - SHOW_ROLES;
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function () {
+      var open = card.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      moreLabel(btn);
+    });
+    $(".svc__body", card).appendChild(btn);
+    moreLabel(btn);
+  });
+  var _setLang = setLang;
+  setLang = function (next) { _setLang(next); $$(".roles-more").forEach(moreLabel); };
+
   /* ---------------- Background videos ----------------
      Loaded only when their section comes near the screen, paused when off screen.
      Skipped for people who ask for less motion or have Data Saver on; the photo shows instead. */

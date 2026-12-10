@@ -221,6 +221,7 @@
           <h2 class="section__title" data-reveal data-i18n="ins_title">J J Agency in numbers</h2>
         </div>
 
+        <div class="insights-grid">
         <div class="stats">
           <div class="stat glass" data-reveal data-delay="0"><b class="count" data-to="4">0</b><span data-i18n="stat_sectors_long">Service sectors</span></div>
           <div class="stat glass" data-reveal data-delay="100"><b class="count" data-to="33">0</b><span data-i18n="stat_roles_long">Job roles we supply</span></div>
@@ -247,6 +248,7 @@
             <div class="chart-view chart-view--bar" id="barView"></div>
             <ul class="legend" id="legend"></ul>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -342,24 +344,28 @@
         <form class="contact__form glass" id="enquiry" data-reveal="right" novalidate>
           <h3 data-i18n="form_title">Send an enquiry</h3>
           <p class="form__note" data-i18n="form_note">Your enquiry opens in WhatsApp, ready to send to J J Agency.</p>
-          <label class="field"><span data-i18n="f_name">Your name</span><input name="name" type="text" autocomplete="name" required></label>
-          <label class="field"><span data-i18n="f_org">Company / Department</span><input name="org" type="text" autocomplete="organization"></label>
+          <div class="field-row">
+            <label class="field"><span data-i18n="f_name">Your name</span><input name="name" type="text" autocomplete="name" required></label>
+            <label class="field"><span data-i18n="f_org">Company / Department</span><input name="org" type="text" autocomplete="organization"></label>
+          </div>
           <div class="field-row">
             <label class="field"><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
             <label class="field"><span data-i18n="f_count">Staff needed</span><input name="count" type="number" min="1" inputmode="numeric"></label>
           </div>
-          <label class="field"><span data-i18n="f_service">Service</span>
-            <select name="service">
-              <option>Government & Municipal Manpower</option>
-              <option>Office & Administrative Staff</option>
-              <option>Housekeeping & Cleaning</option>
-              <option>Industrial Manpower Supply</option>
-              <option>Facility Support Services</option>
-              <option>Contract Staffing</option>
-            </select>
-          </label>
-          <label class="field"><span data-i18n="f_city">City / District</span><input name="city" type="text"></label>
-          <label class="field"><span data-i18n="f_msg">Message</span><textarea name="msg" rows="3"></textarea></label>
+          <div class="field-row">
+            <label class="field"><span data-i18n="f_service">Service</span>
+              <select name="service">
+                <option>Government & Municipal Manpower</option>
+                <option>Office & Administrative Staff</option>
+                <option>Housekeeping & Cleaning</option>
+                <option>Industrial Manpower Supply</option>
+                <option>Facility Support Services</option>
+                <option>Contract Staffing</option>
+              </select>
+            </label>
+            <label class="field"><span data-i18n="f_city">City / District</span><input name="city" type="text"></label>
+          </div>
+          <label class="field"><span data-i18n="f_msg">Message</span><textarea name="msg" rows="2"></textarea></label>
           <button class="btn btn--gold btn--block magnetic" type="submit" data-i18n="f_send">Send on WhatsApp</button>
           <p class="form__error" id="formError" role="alert" hidden data-i18n="f_err">Please enter your name and phone number.</p>
         </form>
