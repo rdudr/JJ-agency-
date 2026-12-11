@@ -203,6 +203,11 @@ html[lang="gu"] .section__title { line-height: 1.3; letter-spacing: 0; }
 .about__owner { display: inline-flex; align-items: center; gap: 14px; padding: 12px 20px 12px 12px; margin-top: 10px; border-radius: 18px; }
 .about__owner b { display: block; }
 .about__owner span { font-size: 13px; color: var(--ink-3); }
+.regs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.reg { padding: 10px 12px; border-radius: var(--radius-sm); border-top: 2px solid var(--gold); }
+.reg small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.reg b { display: block; font-size: 13.5px; letter-spacing: .02em; font-variant-numeric: tabular-nums; word-break: break-all; }
+@media (max-width: 640px) { .regs { grid-template-columns: 1fr; gap: 8px; } .reg { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .reg b { word-break: normal; } }
 .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: linear-gradient(135deg, var(--navy-700), #2a5aa8); border: 2px solid var(--gold); }
 
 /* ---------- Services ---------- */
